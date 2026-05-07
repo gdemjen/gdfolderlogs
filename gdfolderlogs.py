@@ -92,7 +92,7 @@ def cmd_diff(cfg: dict, ref1: str, ref2: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description='gdfilesync — drive snapshot & diff tool'
+        description='gdfolderlogs — drive snapshot & diff tool'
     )
     parser.add_argument('--config', default=DEFAULT_CONFIG, help='Path to config.toml')
     sub = parser.add_subparsers(dest='command', required=True)

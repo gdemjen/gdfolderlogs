@@ -1,4 +1,4 @@
-# gdfilesync
+# gdfolderlogs
 
 Meghajtó- vagy könyvtárstruktúra pillanatkép készítő és összehasonlító eszköz Python nyelven.
 
@@ -42,8 +42,8 @@ Rekurzívan végigolvassa a megadott gyökérkönyvtárat, elmenti az összes f�
 ## Telepítés
 
 ```bash
-git clone https://github.com/gddemjen/gdfilesync.git
-cd gdfilesync
+git clone https://github.com/gddemjen/gdfolderlogs.git
+cd gdfolderlogs
 pip install -r requirements.txt
 ```
 
@@ -105,7 +105,7 @@ patterns = [
 ### Pillanatkép készítése
 
 ```bash
-python gdfilesync.py scan
+python gdfolderlogs.py scan
 ```
 
 Végigolvassa a `root` könyvtárat, elmenti az eredményt, és git commitba rögzíti. Ha semmi nem változott az előző scan óta, nem keletkezik új commit.
@@ -120,7 +120,7 @@ Snapshot committed: a1b2c3d4
 ### Pillanatképek listázása
 
 ```bash
-python gdfilesync.py log
+python gdfolderlogs.py log
 ```
 
 Megjeleníti az összes korábbi scan listáját commit hash-sel és dátummal.
@@ -136,13 +136,13 @@ b9c0d1e2  2026-05-01 22:00:01 UTC  snapshot 2026-05-01 22:00:01 UTC
 
 ```bash
 # Legutóbbi két scan összehasonlítása
-python gdfilesync.py diff HEAD~1 HEAD
+python gdfolderlogs.py diff HEAD~1 HEAD
 
 # Konkrét commit hash-ek megadásával
-python gdfilesync.py diff e5f6g7h8 a1b2c3d4
+python gdfolderlogs.py diff e5f6g7h8 a1b2c3d4
 
 # Három scan-nel ezelőtti állapot és a jelenlegi összehasonlítása
-python gdfilesync.py diff HEAD~3 HEAD
+python gdfolderlogs.py diff HEAD~3 HEAD
 ```
 
 Példa kimenet:
@@ -168,11 +168,11 @@ Summary: 3 added, 2 removed, 1 modified
 
 ```bash
 # Egyedi konfig fájl megadása
-python gdfilesync.py --config /path/to/other.toml scan
+python gdfolderlogs.py --config /path/to/other.toml scan
 
 # Súgó
-python gdfilesync.py --help
-python gdfilesync.py diff --help
+python gdfolderlogs.py --help
+python gdfolderlogs.py diff --help
 ```
 
 ---
@@ -204,8 +204,8 @@ A fájl determinisztikus: ugyanaz a könyvtárstruktúra mindig ugyanazt a szöv
 ## Projekt felépítése
 
 ```
-gdfilesync/
-├── gdfilesync.py          # belépési pont, CLI (argparse)
+gdfolderlogs/
+├── gdfolderlogs.py          # belépési pont, CLI (argparse)
 ├── scanner.py             # rekurzív könyvtárbejárás, kizárások alkalmazása
 ├── snapshot.py            # sorosítás és visszaalakítás (szövegformátum)
 ├── differ.py              # két snapshot összehasonlítása
@@ -223,7 +223,7 @@ gdfilesync/
 
 | Modul | Felelősség |
 |---|---|
-| `gdfilesync.py` | Argumentumok feldolgozása, modulok összekötése |
+| `gdfolderlogs.py` | Argumentumok feldolgozása, modulok összekötése |
 | `scanner.py` | `os.walk`-alapú bejárás; a kizárt könyvtárakat nem járja be |
 | `snapshot.py` | `Entry` lista → szöveg és vissza |
 | `differ.py` | Két `Entry` lista összehasonlítása: added / removed / modified |
@@ -239,7 +239,7 @@ cp config.toml.example config.toml
 # → szerkeszd meg: root, exclusions
 
 # 2. Első pillanatkép
-python gdfilesync.py scan
+python gdfolderlogs.py scan
 # Scanning: D:\
 #   125 430 entries found.
 # Snapshot committed: 4f8a1b2c
@@ -247,14 +247,14 @@ python gdfilesync.py scan
 # 3. ... várakozás, fájlok változnak ...
 
 # 4. Második pillanatkép
-python gdfilesync.py scan
+python gdfolderlogs.py scan
 # Scanning: D:\
 #   125 435 entries found.
 # Snapshot committed: 9e3d0c7a
 
 # 5. Mi változott?
-python gdfilesync.py diff HEAD~1 HEAD
+python gdfolderlogs.py diff HEAD~1 HEAD
 
 # 6. Összes pillanatkép listája
-python gdfilesync.py log
+python gdfolderlogs.py log
 ```

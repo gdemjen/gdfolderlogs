@@ -1,4 +1,4 @@
-# gdfilesync
+# gdfolderlogs
 
 ## Project Overview
 
@@ -23,10 +23,10 @@ A Python CLI tool that scans a drive or directory, snapshots its file system sta
 ## Repository Layout
 
 ```
-gdfilesync/
+gdfolderlogs/
 ├── CLAUDE.md
 ├── config.toml          # user configuration (root path, exclusions, snapshot repo path)
-├── gdfilesync.py        # main entry point
+├── gdfolderlogs.py      # main entry point
 ├── scanner.py           # drive/directory walker
 ├── snapshot.py          # snapshot file writer/reader
 ├── differ.py            # diff logic between two snapshots
@@ -77,23 +77,23 @@ F	D:\Projects\foo\main.py	1420	2026-04-01T09:55:12
 
 ```
 # Take a snapshot (scan + commit)
-python gdfilesync.py scan
+python gdfolderlogs.py scan
 
 # List all snapshots (git log)
-python gdfilesync.py log
+python gdfolderlogs.py log
 
 # Compare two snapshots by commit hash
-python gdfilesync.py diff <commit1> <commit2>
+python gdfolderlogs.py diff <commit1> <commit2>
 
 # Compare latest snapshot with a specific one
-python gdfilesync.py diff HEAD <commit>
+python gdfolderlogs.py diff HEAD <commit>
 ```
 
 ## Module Responsibilities
 
 | Module | Responsibility |
 |---|---|
-| `gdfilesync.py` | Argument parsing, wires modules together |
+| `gdfolderlogs.py` | Argument parsing, wires modules together |
 | `scanner.py` | `os.walk`-based recursive scan, applies exclusion rules |
 | `snapshot.py` | Serialize/deserialize scan results to/from the snapshot text format |
 | `differ.py` | Parse two snapshot texts, produce added/removed/modified lists |
